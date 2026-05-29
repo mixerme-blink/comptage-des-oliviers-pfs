@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Oliva - Comptage intelligent des oliviers</title>
+  <link rel="preconnect" href="https://unpkg.com" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <p class="eyebrow">Atlas Oliva</p>
+        <h1>Plateforme de détection et comptage des oliviers</h1>
+      </div>
+    </div>
+
+    <div class="top-actions" aria-label="Etat du système">
+      <div class="system-pill" id="api-status">Simulation active</div>
+      <button class="ghost-button" type="button" id="reset-view">Recentrer</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="hero-panel" aria-label="Synthèse opérationnelle">
+      <div class="mission-copy">
+        <p class="eyebrow">Observation agricole assistée par vision artificielle</p>
+        <h2>Surveillance régionale des oliveraies marocaines</h2>
+        <p>
+          Sélectionnez une région pour déclencher une analyse, visualiser le comptage estimé
+          et préparer la connexion avec le service YOLOv8.
+        </p>
+      </div>
+
+      <div class="metric-grid" aria-label="Indicateurs globaux">
+        <article class="metric-card">
+          <span>Régions chargées</span>
+          <strong id="regions-loaded">--</strong>
+        </article>
+        <article class="metric-card">
+          <span>Total estimé</span>
+          <strong id="total-count">--</strong>
+        </article>
+        <article class="metric-card">
+          <span>Confiance moyenne</span>
+          <strong id="average-confidence">--</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="map-panel">
+        <div class="map-toolbar">
+          <div>
+            <p class="eyebrow">Carte d’analyse</p>
+            <h2>Régions agricoles</h2>
+          </div>
+          <div class="legend" aria-label="Légende de densité">
+            <span><i class="low"></i>Faible</span>
+            <span><i class="medium"></i>Moyenne</span>
+            <span><i class="high"></i>Élevée</span>
+          </div>
+        </div>
+        <div id="map"></div>
+      </div>
+
+      <aside class="analysis-panel" aria-label="Panneau d’analyse">
+        <section class="result-card">
+          <p class="eyebrow">Analyse sélectionnée</p>
+          <h2 id="region-name">Aucune région sélectionnée</h2>
+          <div class="result-number">
+            <span id="tree-count">--</span>
+            <small>oliviers détectés</small>
+          </div>
+          <div class="confidence-track">
+            <span>Confiance moyenne</span>
+            <strong id="confidence">--</strong>
+            <div class="track"><i id="confidence-bar"></i></div>
+          </div>
+        </section>
+
+        <section class="pipeline-card">
+          <p class="eyebrow">Chaîne de traitement</p>
+          <ol class="pipeline">
+            <li class="done">Région cartographique</li>
+            <li class="done">Image satellite associée</li>
+            <li id="api-step">Service YOLOv8 en attente</li>
+            <li>Comptage et score</li>
+            <li>Restitution cartographique</li>
+          </ol>
+        </section>
+
+        <section class="integration-card">
+          <p class="eyebrow">Contrat API attendu</p>
+          <code>POST /detect-region</code>
+          <pre>{
+  "region": "Marrakech-Safi"
+}</pre>
+          <pre>{
+  "count": 1247,
+  "confidence": 0.91
+}</pre>
+        </section>
+      </aside>
+    </section>
+
+    <section class="history-panel" aria-label="Historique des analyses">
+      <div>
+        <p class="eyebrow">Historique</p>
+        <h2>Dernières analyses</h2>
+      </div>
+      <div class="history-list" id="history-list">
+        <p class="empty-state">Les résultats apparaîtront après sélection d’une région.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
